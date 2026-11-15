@@ -1,0 +1,29 @@
+/* =====================================================================
+   NeetiNex THEME - the ONLY place where colours are defined.
+   Colours are "R G B" triplets so Tailwind can add opacity to them.
+   (Palette follows the reference UI: slate base, indigo + sky glow.)
+   ===================================================================== */
+:root {
+  --bg-from: 17 24 39;       /* #111827 */
+  --bg-via: 15 23 42;        /* #0f172a */
+  --bg-to: 17 24 39;
+  --blob-1: 99 102 241;      /* indigo  */
+  --blob-2: 14 165 233;      /* sky     */
+  --blob-3: 129 140 248;     /* soft indigo */
+
+  --accent-1: 129 140 248;   /* #818cf8 */
+  --accent-2: 59 130 246;    /* #3b82f6 */
+
+  --text: 229 231 235;       /* #e5e7eb */
+  --muted: 148 163 184;      /* #94a3b8 */
+
+  --ok: 52 211 153;
+  --warn: 251 191 36;
+  --info: 125 211 252;
+  --bad: 248 113 113;
+
+  --glass: 255 255 255;
+  --glass-alpha: 0.05;
+  --glass-border-alpha: 0.1;
+  --glass-blur: 26px;
+}

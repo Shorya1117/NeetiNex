@@ -1,27 +1,34 @@
-requests
-selenium 
-beautifulsoup4
-langchain 
-langchain-text-splitters
+# ---- Backend (FastAPI + RAG + eligibility engine) ----
 fastapi
 uvicorn
 pydantic
-langchain 
-langchain-community 
-langchain-huggingface 
-chromadb 
-sentence-transformers
-react-markdown 
-remark-gfm
-streamlit 
-streamlit-mic-recorder
+python-multipart        # FastAPI needs this for PDF upload
+python-dotenv
 requests
+httpx                   # used by the test client
+
+# RAG
+langchain
+langchain-community
+langchain-text-splitters
+langchain-huggingface
+langchain-groq
+chromadb
+sentence-transformers
+faiss-cpu               # temporary PDF vector store
+
+# PDF / OCR  (OCR also needs the Tesseract program with Hindi data: tesseract-ocr + hin)
+pymupdf
 pypdf
-faiss-cpu
-pymupdf 
 pytesseract
 pillow
-python-dotenv
-langchain-groq
+
+# Data pipeline (crawling / extraction)
+selenium
+beautifulsoup4
+
+# Tests
 pytest
-httpx
+
+# NOTE: the frontend is React (npm). Its packages are listed in frontend/package.json.
+#       Run:  cd frontend && npm install

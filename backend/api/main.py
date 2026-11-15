@@ -1,4 +1,5 @@
 import re
+import shutil
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -199,7 +200,7 @@ def chat(request: ChatRequest):
 # ======================================
 
 @app.post("/pdf/upload")
-async def upload_pdf(
+def upload_pdf(
     file: UploadFile = File(...)
 ):
 
@@ -250,9 +251,7 @@ async def upload_pdf(
             "wb"
         ) as buffer:
 
-            content = await file.read()
-
-            buffer.write(content)
+            shutil.copyfileobj(file.file, buffer)
 
         print(
             f"Processing uploaded PDF: {file.filename}"
@@ -289,7 +288,7 @@ async def upload_pdf(
 # ======================================
 
 @app.post("/pdf/chat")
-async def pdf_chat(
+def pdf_chat(
     request: PDFQuestionRequest
 ):
 
@@ -333,7 +332,7 @@ async def pdf_chat(
 # ======================================
 
 @app.delete("/pdf/delete")
-async def delete_pdf(
+def delete_pdf(
     request: PDFDeleteRequest
 ):
 

@@ -19,3 +19,12 @@ backend/data/verified/*
 # IDE
 .vscode/
 .idea/
+
+# Frontend (React / Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# Temporary uploaded PDFs (user documents must never be committed)
+data/temp_pdf/
+backend/data/temp_pdf/
